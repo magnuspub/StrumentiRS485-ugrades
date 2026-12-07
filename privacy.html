@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strumenti RS485 – Informativa privacy</title>
+<style>
+/* VOICE formal, plain memo
+   IDEA a printed notice that comes with an instrument
+   PICTURE none: the text is the page
+   COLOUR ink on white, slate bar from the app
+   TYPE Source Serif 4 body, Inter headings */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161c20);--ink:light-dark(#1b2428,#e3e8e6);--mut:light-dark(#566368,#9fb0b6);--bar:#243038;--line:light-dark(#d5dad8,#2e3a41)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Inter,system-ui,sans-serif;line-height:1.15;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+</head>
+<body>
+<style>
+header{background:var(--bar);color:#e8ecea;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header h1{margin:0;font-size:clamp(30px,5vw,44px)}
+header p{margin:8px 0 0;color:#c4d2ba;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+main h2{font-size:21px;margin:36px 0 8px}
+main p,main li{margin:0 0 12px}
+ul{padding-left:1.2em}
+.blank{border-bottom:1px solid var(--mut);padding:0 3em;color:var(--mut)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--mut);font-size:15px}
+</style>
+<header>
+  <h1>Informativa sulla privacy</h1>
+  <p>App Android «Strumenti RS485» (it.magnuspub.rs485)</p>
+</header>
+<main>
+  <p>L'app non raccoglie, non trasmette e non vende dati personali. Funziona interamente sul telefono e non chiede il permesso di accesso a Internet.</p>
+
+  <h2>Cosa fa l'app</h2>
+  <p>Strumenti RS485 legge e configura strumenti di misura elettrici (relè differenziali, multimetri, contatori di energia) attraverso un adattatore USB-RS485 collegato al telefono, con il protocollo Modbus RTU.</p>
+
+  <h2>Dati trattati e dove restano</h2>
+  <ul>
+    <li><strong>Misure e parametri degli strumenti:</strong> vengono letti dallo strumento collegato e mostrati sullo schermo.</li>
+    <li><strong>Registrazioni:</strong> se l'utente avvia una registrazione, le misure sono salvate in file CSV nella memoria interna dell'app. Escono dal telefono solo se l'utente le esporta e sceglie lui dove salvarle o a chi inviarle.</li>
+    <li><strong>Profili e impostazioni:</strong> i profili strumento creati o importati e le ultime impostazioni di collegamento restano nella memoria dell'app.</li>
+  </ul>
+  <p>Nessuno di questi dati viene inviato allo sviluppatore o a terzi. L'app non contiene pubblicità, strumenti di analisi, tracciamento o librerie di terze parti che raccolgono dati.</p>
+
+  <h2>Permessi</h2>
+  <p>L'app usa l'accesso a dispositivi USB, che Android chiede all'utente di autorizzare al primo collegamento dell'adattatore. Non usa posizione, fotocamera, microfono, contatti né accesso a Internet.</p>
+
+  <h2>Cancellazione dei dati</h2>
+  <p>Le registrazioni si eliminano dalla scheda Lettura dell'app. Disinstallando l'app, o cancellandone i dati dalle impostazioni di Android, vengono eliminati tutti i dati salvati.</p>
+
+  <h2>Minori</h2>
+  <p>L'app è uno strumento professionale per tecnici e non è rivolta ai minori.</p>
+
+  <h2>Modifiche</h2>
+  <p>Eventuali modifiche a questa informativa saranno pubblicate su questa pagina con la nuova data.</p>
+
+  <h2>Contatti</h2>
+  <p>Sviluppatore: Federico Magnani<br>Email: <span class="blank">da completare</span></p>
+
+  <footer>Ultimo aggiornamento: 7 dicembre 2026</footer>
+</main>
+</body>
+</html>
