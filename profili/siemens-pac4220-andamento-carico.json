@@ -1,0 +1,389 @@
+{
+ "id": "siemens-pac4220-andamento-carico",
+ "name": "Siemens PAC4220 – andamento del carico",
+ "maker": "Siemens",
+ "kind": "Multimetro trifase, con modulo di ampliamento 7KM PAC RS485",
+ "source": "Manuale del prodotto PAC4220 L1V30827278D_RS-AB_002 (04/2025, firmware 3.4.0), appendice A.1",
+ "note": "Potenze del periodo di misura dell'andamento del carico (capitolo A.1.8): il periodo trascorso è l'ultimo concluso, il periodo corrente è quello in corso. La durata del periodo si imposta nel profilo incorporato (parametro «Periodo di misura del profilo di carico»). Profilo opzionale: completa il profilo «Siemens SENTRON PAC4220» incorporato nell'app, che contiene valori istantanei, contatori e parametri.",
+ "serial": {
+  "baud": 19200,
+  "parity": "N",
+  "stopBits": 2,
+  "bauds": [
+   4800,
+   9600,
+   19200,
+   38400,
+   57600,
+   115200
+  ]
+ },
+ "slave": {
+  "def": 126,
+  "min": 1,
+  "max": 247
+ },
+ "timing": {
+  "timeoutMs": 500,
+  "gapMs": 5
+ },
+ "wordOrder": "MSW",
+ "maxRegs": 120,
+ "mergeGap": 0,
+ "vars": [
+  {
+   "id": "pimp",
+   "name": "Potenza attiva importata media, periodo trascorso",
+   "unit": "W",
+   "fc": 3,
+   "addr": 491,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 7900,
+    "noise": 0
+   },
+   "def": true
+  },
+  {
+   "id": "pexp",
+   "name": "Potenza attiva esportata media, periodo trascorso",
+   "unit": "W",
+   "fc": 3,
+   "addr": 495,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 0,
+    "noise": 0
+   }
+  },
+  {
+   "id": "qimp",
+   "name": "Potenza reattiva importata media, periodo trascorso",
+   "unit": "var",
+   "fc": 3,
+   "addr": 493,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2400,
+    "noise": 0
+   }
+  },
+  {
+   "id": "qexp",
+   "name": "Potenza reattiva esportata media, periodo trascorso",
+   "unit": "var",
+   "fc": 3,
+   "addr": 497,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 0,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s",
+   "name": "Potenza apparente media, periodo trascorso",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 489,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8300,
+    "noise": 0
+   }
+  },
+  {
+   "id": "pmax",
+   "name": "Potenza attiva massima, periodo trascorso",
+   "unit": "W",
+   "fc": 3,
+   "addr": 509,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 9100,
+    "noise": 0
+   }
+  },
+  {
+   "id": "pmin",
+   "name": "Potenza attiva minima, periodo trascorso",
+   "unit": "W",
+   "fc": 3,
+   "addr": 511,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 6200,
+    "noise": 0
+   }
+  },
+  {
+   "id": "qmax",
+   "name": "Potenza reattiva massima, periodo trascorso",
+   "unit": "var",
+   "fc": 3,
+   "addr": 513,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2900,
+    "noise": 0
+   }
+  },
+  {
+   "id": "qmin",
+   "name": "Potenza reattiva minima, periodo trascorso",
+   "unit": "var",
+   "fc": 3,
+   "addr": 515,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 1800,
+    "noise": 0
+   }
+  },
+  {
+   "id": "smax",
+   "name": "Potenza apparente massima, periodo trascorso",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 525,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 9500,
+    "noise": 0
+   }
+  },
+  {
+   "id": "smin",
+   "name": "Potenza apparente minima, periodo trascorso",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 527,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 6500,
+    "noise": 0
+   }
+  },
+  {
+   "id": "pfimp",
+   "name": "Fattore di potenza totale in importazione, periodo trascorso",
+   "unit": "",
+   "fc": 3,
+   "addr": 479,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.955,
+    "noise": 0
+   }
+  },
+  {
+   "id": "pfexp",
+   "name": "Fattore di potenza totale in esportazione, periodo trascorso",
+   "unit": "",
+   "fc": 3,
+   "addr": 481,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 1,
+    "noise": 0
+   }
+  },
+  {
+   "id": "pimpacc",
+   "name": "Potenza attiva importata accumulata, periodo trascorso",
+   "unit": "W",
+   "fc": 3,
+   "addr": 501,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 7900,
+    "noise": 0
+   }
+  },
+  {
+   "id": "pexpacc",
+   "name": "Potenza attiva esportata accumulata, periodo trascorso",
+   "unit": "W",
+   "fc": 3,
+   "addr": 505,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 0,
+    "noise": 0
+   }
+  },
+  {
+   "id": "qimpacc",
+   "name": "Potenza reattiva importata accumulata, periodo trascorso",
+   "unit": "var",
+   "fc": 3,
+   "addr": 503,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2400,
+    "noise": 0
+   }
+  },
+  {
+   "id": "qexpacc",
+   "name": "Potenza reattiva esportata accumulata, periodo trascorso",
+   "unit": "var",
+   "fc": 3,
+   "addr": 507,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 0,
+    "noise": 0
+   }
+  },
+  {
+   "id": "sacc",
+   "name": "Potenza apparente accumulata, periodo trascorso",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 499,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8300,
+    "noise": 0
+   }
+  },
+  {
+   "id": "cpimp",
+   "name": "Potenza attiva importata accumulata, periodo corrente",
+   "unit": "W",
+   "fc": 3,
+   "addr": 529,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 4100,
+    "noise": 40
+   }
+  },
+  {
+   "id": "cpexp",
+   "name": "Potenza attiva esportata accumulata, periodo corrente",
+   "unit": "W",
+   "fc": 3,
+   "addr": 533,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 0,
+    "noise": 0
+   }
+  },
+  {
+   "id": "cqimp",
+   "name": "Potenza reattiva importata accumulata, periodo corrente",
+   "unit": "var",
+   "fc": 3,
+   "addr": 531,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 1250,
+    "noise": 15
+   }
+  },
+  {
+   "id": "cqexp",
+   "name": "Potenza reattiva esportata accumulata, periodo corrente",
+   "unit": "var",
+   "fc": 3,
+   "addr": 535,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 0,
+    "noise": 0
+   }
+  },
+  {
+   "id": "cpmax",
+   "name": "Potenza attiva massima, periodo corrente",
+   "unit": "W",
+   "fc": 3,
+   "addr": 537,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8900,
+    "noise": 0
+   }
+  },
+  {
+   "id": "cpmin",
+   "name": "Potenza attiva minima, periodo corrente",
+   "unit": "W",
+   "fc": 3,
+   "addr": 539,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 7100,
+    "noise": 0
+   }
+  },
+  {
+   "id": "cqmax",
+   "name": "Potenza reattiva massima, periodo corrente",
+   "unit": "var",
+   "fc": 3,
+   "addr": 541,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2700,
+    "noise": 0
+   }
+  },
+  {
+   "id": "cqmin",
+   "name": "Potenza reattiva minima, periodo corrente",
+   "unit": "var",
+   "fc": 3,
+   "addr": 543,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2100,
+    "noise": 0
+   }
+  },
+  {
+   "id": "durata",
+   "name": "Lunghezza del periodo trascorso",
+   "unit": "s",
+   "fc": 3,
+   "addr": 517,
+   "type": "u32",
+   "dec": 0,
+   "sim": {
+    "base": 900,
+    "noise": 0
+   }
+  }
+ ],
+ "config": [],
+ "commands": []
+}

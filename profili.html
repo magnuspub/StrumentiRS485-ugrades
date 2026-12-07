@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strumenti RS485 – Profili opzionali</title>
+<style>
+/* Same sheet as privacy.html: ink on white, slate bar from the app, Source Serif 4 body, Inter headings */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161c20);--ink:light-dark(#1b2428,#e3e8e6);--mut:light-dark(#566368,#9fb0b6);--bar:#243038;--line:light-dark(#d5dad8,#2e3a41)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Inter,system-ui,sans-serif;line-height:1.15;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+</head>
+<body>
+<style>
+header{background:var(--bar);color:#e8ecea;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header h1{margin:0;font-size:clamp(30px,5vw,44px)}
+header p{margin:8px 0 0;color:#c4d2ba;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+main h2{font-size:21px;margin:36px 0 8px}
+main p,main li{margin:0 0 12px}
+ul{padding-left:1.2em}
+.blank{border-bottom:1px solid var(--mut);padding:0 3em;color:var(--mut)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--mut);font-size:15px}
+</style>
+<style>
+header{background:var(--bar);color:#e8ecea;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header h1{margin:0;font-size:clamp(30px,5vw,44px)}
+header p{margin:8px 0 0;color:#c4d2ba;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+main h2{font-size:21px;margin:36px 0 8px}
+main p,main li{margin:0 0 12px}
+ul{padding-left:1.2em}
+.blank{border-bottom:1px solid var(--mut);padding:0 3em;color:var(--mut)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--mut);font-size:15px}
+</style>
+<style>
+ol{padding-left:1.3em}
+.files{list-style:none;padding:0;margin:0 0 8px;border-top:1px solid var(--line)}
+.files li{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.files a{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:16px;color:inherit;text-underline-offset:3px}
+.files a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.files p{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.45}
+code{font-size:.9em}
+</style>
+<header>
+  <h1>Profili opzionali</h1>
+  <p>App Android «Strumenti RS485» (it.magnuspub.rs485)</p>
+</header>
+<main>
+  <p>I profili incorporati nell'app contengono le grandezze di uso comune di ogni strumento. Quelli di questa pagina aggiungono le altre grandezze dei manuali: si scaricano e si importano solo se servono. Richiedono la versione 1.7 dell'app o successiva.</p>
+
+  <h2>Come si importano</h2>
+  <ol>
+    <li>Toccare il nome del profilo in questa pagina: il file <code>.json</code> viene scaricato sul telefono.</li>
+    <li>Nell'app aprire la scheda Profili e premere «Importa profilo da file».</li>
+    <li>Scegliere il file scaricato. Il profilo compare nell'elenco degli strumenti della scheda Collegamento.</li>
+  </ol>
+  <p>Un profilo importato si modifica o si elimina dalla scheda Profili. Porta, indirizzo e velocità sono gli stessi del profilo incorporato dello stesso strumento.</p>
+
+  <h2>Siemens SENTRON PAC4220</h2>
+  <ul class="files">
+    <li><a href="profili/siemens-pac4220-massimi-minimi.json" download>Massimi e minimi</a><p>Valori massimi e minimi memorizzati, con i comandi per azzerarli. 56 grandezze.</p></li>
+    <li><a href="profili/siemens-pac4220-armoniche.json" download>Armoniche</a><p>Fondamentale e armoniche dispari fino alla 31ª di tensioni L-N e correnti. 96 grandezze.</p></li>
+    <li><a href="profili/siemens-pac4220-medie.json" download>Valori medi</a><p>Valori medi sui due periodi di aggregazione (di fabbrica 10 secondi e 15 minuti). 72 grandezze.</p></li>
+    <li><a href="profili/siemens-pac4220-andamento-carico.json" download>Andamento del carico</a><p>Potenze medie, massime e minime dell&#x27;ultimo periodo di misura e di quello in corso. 27 grandezze.</p></li>
+    <li><a href="profili/siemens-pac4220-energia-per-fase.json" download>Energia per fase</a><p>Contatori di energia attiva, reattiva e apparente di ogni fase, per le due tariffe. 30 grandezze.</p></li>
+  </ul>
+
+  <h2>Siemens PAC1600 trifase 5 A (7KT1661/1662)</h2>
+  <ul class="files">
+    <li><a href="profili/siemens-pac1600-3f-5a-massimi-minimi.json" download>Massimi e minimi</a><p>Valori massimi (HI) e minimi (LO) memorizzati. 66 grandezze.</p></li>
+    <li><a href="profili/siemens-pac1600-3f-5a-medie.json" download>Medie</a><p>Valori medi (AV) e massimi delle medie (MD, max demand). 66 grandezze.</p></li>
+    <li><a href="profili/siemens-pac1600-3f-5a-energia-fasi-tariffe.json" download>Energia per fase e tariffa</a><p>Contatori di energia per tariffa e di ogni fase (totali, parziali e per tariffa). 70 grandezze.</p></li>
+  </ul>
+
+  <h2>Siemens PAC1600 trifase 80 A (7KT1665/1666)</h2>
+  <ul class="files">
+    <li><a href="profili/siemens-pac1600-3f-80a-energia-fasi-tariffe.json" download>Energia per fase e tariffa</a><p>Contatori di energia per tariffa e di ogni fase (totali, parziali e per tariffa). 56 grandezze.</p></li>
+  </ul>
+
+  <footer>I profili sono ricavati dai manuali dei costruttori e provati solo con il simulatore dell'app: alla prima lettura confrontare i valori con il display dello strumento. Contatto: <a href="mailto:magnuspub@gmail.com" style="color:inherit">magnuspub@gmail.com</a>. <a href="privacy.html" style="color:inherit">Informativa sulla privacy</a>.</footer>
+</main>
+</body>
+</html>

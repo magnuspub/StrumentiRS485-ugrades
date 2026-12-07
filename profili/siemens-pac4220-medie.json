@@ -1,0 +1,974 @@
+{
+ "id": "siemens-pac4220-medie",
+ "name": "Siemens PAC4220 – valori medi",
+ "maker": "Siemens",
+ "kind": "Multimetro trifase, con modulo di ampliamento 7KM PAC RS485",
+ "source": "Manuale del prodotto PAC4220 L1V30827278D_RS-AB_002 (04/2025, firmware 3.4.0), appendice A.1",
+ "note": "Valori medi calcolati dal multimetro su due periodi impostabili (capitolo A.1.15): «media 1» è il file 1 (di fabbrica 10 secondi), «media 2» il file 2 (di fabbrica 15 minuti). I massimi e i minimi delle medie hanno la stessa struttura a partire dagli offset 30201, 30401, 31201 e 31401. Profilo opzionale: completa il profilo «Siemens SENTRON PAC4220» incorporato nell'app, che contiene valori istantanei, contatori e parametri.",
+ "serial": {
+  "baud": 19200,
+  "parity": "N",
+  "stopBits": 2,
+  "bauds": [
+   4800,
+   9600,
+   19200,
+   38400,
+   57600,
+   115200
+  ]
+ },
+ "slave": {
+  "def": 126,
+  "min": 1,
+  "max": 247
+ },
+ "timing": {
+  "timeoutMs": 500,
+  "gapMs": 5
+ },
+ "wordOrder": "MSW",
+ "maxRegs": 120,
+ "mergeGap": 0,
+ "vars": [
+  {
+   "id": "au1",
+   "name": "Tensione L1-N, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30005,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   },
+   "def": true
+  },
+  {
+   "id": "au2",
+   "name": "Tensione L2-N, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30007,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "au3",
+   "name": "Tensione L3-N, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30009,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "aull1",
+   "name": "Tensione L1-L2, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30011,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "aull2",
+   "name": "Tensione L2-L3, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30013,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "aull3",
+   "name": "Tensione L3-L1, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30015,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "ai1",
+   "name": "Corrente L1, media 1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 30017,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "ai2",
+   "name": "Corrente L2, media 1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 30019,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "ai3",
+   "name": "Corrente L3, media 1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 30021,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "as1",
+   "name": "Potenza apparente L1, media 1",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 30023,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 30
+   }
+  },
+  {
+   "id": "as2",
+   "name": "Potenza apparente L2, media 1",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 30025,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 30
+   }
+  },
+  {
+   "id": "as3",
+   "name": "Potenza apparente L3, media 1",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 30027,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 30
+   }
+  },
+  {
+   "id": "ap1",
+   "name": "Potenza attiva L1, media 1",
+   "unit": "W",
+   "fc": 3,
+   "addr": 30029,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 30
+   }
+  },
+  {
+   "id": "ap2",
+   "name": "Potenza attiva L2, media 1",
+   "unit": "W",
+   "fc": 3,
+   "addr": 30031,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 30
+   }
+  },
+  {
+   "id": "ap3",
+   "name": "Potenza attiva L3, media 1",
+   "unit": "W",
+   "fc": 3,
+   "addr": 30033,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 30
+   }
+  },
+  {
+   "id": "apf1",
+   "name": "Fattore di potenza L1, media 1",
+   "unit": "",
+   "fc": 3,
+   "addr": 30041,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "apf2",
+   "name": "Fattore di potenza L2, media 1",
+   "unit": "",
+   "fc": 3,
+   "addr": 30043,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "apf3",
+   "name": "Fattore di potenza L3, media 1",
+   "unit": "",
+   "fc": 3,
+   "addr": 30045,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "athdu1",
+   "name": "THD di tensione L1-N, media 1",
+   "unit": "%",
+   "fc": 3,
+   "addr": 30047,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 2.1,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "athdu2",
+   "name": "THD di tensione L2-N, media 1",
+   "unit": "%",
+   "fc": 3,
+   "addr": 30049,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 2.1,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "athdu3",
+   "name": "THD di tensione L3-N, media 1",
+   "unit": "%",
+   "fc": 3,
+   "addr": 30051,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 2.1,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "athdi1",
+   "name": "THD di corrente L1, media 1",
+   "unit": "%",
+   "fc": 3,
+   "addr": 30053,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 7.5,
+    "noise": 0.2
+   }
+  },
+  {
+   "id": "athdi2",
+   "name": "THD di corrente L2, media 1",
+   "unit": "%",
+   "fc": 3,
+   "addr": 30055,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 7.5,
+    "noise": 0.2
+   }
+  },
+  {
+   "id": "athdi3",
+   "name": "THD di corrente L3, media 1",
+   "unit": "%",
+   "fc": 3,
+   "addr": 30057,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 7.5,
+    "noise": 0.2
+   }
+  },
+  {
+   "id": "aq1",
+   "name": "Potenza reattiva Qtot L1, media 1",
+   "unit": "var",
+   "fc": 3,
+   "addr": 30071,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 15
+   }
+  },
+  {
+   "id": "aq2",
+   "name": "Potenza reattiva Qtot L2, media 1",
+   "unit": "var",
+   "fc": 3,
+   "addr": 30073,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 15
+   }
+  },
+  {
+   "id": "aq3",
+   "name": "Potenza reattiva Qtot L3, media 1",
+   "unit": "var",
+   "fc": 3,
+   "addr": 30075,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 15
+   }
+  },
+  {
+   "id": "af",
+   "name": "Frequenza, media 1",
+   "unit": "Hz",
+   "fc": 3,
+   "addr": 30101,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 50,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "aumed",
+   "name": "Tensione media L-N, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30103,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "aullmed",
+   "name": "Tensione media L-L, media 1",
+   "unit": "V",
+   "fc": 3,
+   "addr": 30105,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "aimed",
+   "name": "Corrente media, media 1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 30107,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "astot",
+   "name": "Potenza apparente totale, media 1",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 30109,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8380,
+    "noise": 80
+   }
+  },
+  {
+   "id": "aptot",
+   "name": "Potenza attiva totale, media 1",
+   "unit": "W",
+   "fc": 3,
+   "addr": 30111,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8000,
+    "noise": 80
+   }
+  },
+  {
+   "id": "aqtot",
+   "name": "Potenza reattiva totale Qtot, media 1",
+   "unit": "var",
+   "fc": 3,
+   "addr": 30117,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2480,
+    "noise": 40
+   }
+  },
+  {
+   "id": "apftot",
+   "name": "Fattore di potenza totale, media 1",
+   "unit": "",
+   "fc": 3,
+   "addr": 30119,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "ain",
+   "name": "Corrente di neutro, media 1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 30129,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.4,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "bu1",
+   "name": "Tensione L1-N, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31005,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "bu2",
+   "name": "Tensione L2-N, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31007,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "bu3",
+   "name": "Tensione L3-N, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31009,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "bull1",
+   "name": "Tensione L1-L2, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31011,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "bull2",
+   "name": "Tensione L2-L3, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31013,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "bull3",
+   "name": "Tensione L3-L1, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31015,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "bi1",
+   "name": "Corrente L1, media 2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 31017,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "bi2",
+   "name": "Corrente L2, media 2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 31019,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "bi3",
+   "name": "Corrente L3, media 2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 31021,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "bs1",
+   "name": "Potenza apparente L1, media 2",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 31023,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 30
+   }
+  },
+  {
+   "id": "bs2",
+   "name": "Potenza apparente L2, media 2",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 31025,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 30
+   }
+  },
+  {
+   "id": "bs3",
+   "name": "Potenza apparente L3, media 2",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 31027,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 30
+   }
+  },
+  {
+   "id": "bp1",
+   "name": "Potenza attiva L1, media 2",
+   "unit": "W",
+   "fc": 3,
+   "addr": 31029,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 30
+   }
+  },
+  {
+   "id": "bp2",
+   "name": "Potenza attiva L2, media 2",
+   "unit": "W",
+   "fc": 3,
+   "addr": 31031,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 30
+   }
+  },
+  {
+   "id": "bp3",
+   "name": "Potenza attiva L3, media 2",
+   "unit": "W",
+   "fc": 3,
+   "addr": 31033,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 30
+   }
+  },
+  {
+   "id": "bpf1",
+   "name": "Fattore di potenza L1, media 2",
+   "unit": "",
+   "fc": 3,
+   "addr": 31041,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "bpf2",
+   "name": "Fattore di potenza L2, media 2",
+   "unit": "",
+   "fc": 3,
+   "addr": 31043,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "bpf3",
+   "name": "Fattore di potenza L3, media 2",
+   "unit": "",
+   "fc": 3,
+   "addr": 31045,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "bthdu1",
+   "name": "THD di tensione L1-N, media 2",
+   "unit": "%",
+   "fc": 3,
+   "addr": 31047,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 2.1,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "bthdu2",
+   "name": "THD di tensione L2-N, media 2",
+   "unit": "%",
+   "fc": 3,
+   "addr": 31049,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 2.1,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "bthdu3",
+   "name": "THD di tensione L3-N, media 2",
+   "unit": "%",
+   "fc": 3,
+   "addr": 31051,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 2.1,
+    "noise": 0.05
+   }
+  },
+  {
+   "id": "bthdi1",
+   "name": "THD di corrente L1, media 2",
+   "unit": "%",
+   "fc": 3,
+   "addr": 31053,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 7.5,
+    "noise": 0.2
+   }
+  },
+  {
+   "id": "bthdi2",
+   "name": "THD di corrente L2, media 2",
+   "unit": "%",
+   "fc": 3,
+   "addr": 31055,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 7.5,
+    "noise": 0.2
+   }
+  },
+  {
+   "id": "bthdi3",
+   "name": "THD di corrente L3, media 2",
+   "unit": "%",
+   "fc": 3,
+   "addr": 31057,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 7.5,
+    "noise": 0.2
+   }
+  },
+  {
+   "id": "bq1",
+   "name": "Potenza reattiva Qtot L1, media 2",
+   "unit": "var",
+   "fc": 3,
+   "addr": 31071,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 15
+   }
+  },
+  {
+   "id": "bq2",
+   "name": "Potenza reattiva Qtot L2, media 2",
+   "unit": "var",
+   "fc": 3,
+   "addr": 31073,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 15
+   }
+  },
+  {
+   "id": "bq3",
+   "name": "Potenza reattiva Qtot L3, media 2",
+   "unit": "var",
+   "fc": 3,
+   "addr": 31075,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 15
+   }
+  },
+  {
+   "id": "bf",
+   "name": "Frequenza, media 2",
+   "unit": "Hz",
+   "fc": 3,
+   "addr": 31101,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 50,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "bumed",
+   "name": "Tensione media L-N, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31103,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "bullmed",
+   "name": "Tensione media L-L, media 2",
+   "unit": "V",
+   "fc": 3,
+   "addr": 31105,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0.6
+   }
+  },
+  {
+   "id": "bimed",
+   "name": "Corrente media, media 2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 31107,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "bstot",
+   "name": "Potenza apparente totale, media 2",
+   "unit": "VA",
+   "fc": 3,
+   "addr": 31109,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8380,
+    "noise": 80
+   }
+  },
+  {
+   "id": "bptot",
+   "name": "Potenza attiva totale, media 2",
+   "unit": "W",
+   "fc": 3,
+   "addr": 31111,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 8000,
+    "noise": 80
+   }
+  },
+  {
+   "id": "bqtot",
+   "name": "Potenza reattiva totale Qtot, media 2",
+   "unit": "var",
+   "fc": 3,
+   "addr": 31117,
+   "type": "f32",
+   "dec": 0,
+   "sim": {
+    "base": 2480,
+    "noise": 40
+   }
+  },
+  {
+   "id": "bpftot",
+   "name": "Fattore di potenza totale, media 2",
+   "unit": "",
+   "fc": 3,
+   "addr": 31119,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0.002
+   }
+  },
+  {
+   "id": "bin",
+   "name": "Corrente di neutro, media 2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 31129,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.4,
+    "noise": 0.05
+   }
+  }
+ ],
+ "config": [],
+ "commands": []
+}

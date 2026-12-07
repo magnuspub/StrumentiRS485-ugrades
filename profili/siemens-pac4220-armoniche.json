@@ -1,0 +1,1286 @@
+{
+ "id": "siemens-pac4220-armoniche",
+ "name": "Siemens PAC4220 – armoniche",
+ "maker": "Siemens",
+ "kind": "Multimetro trifase, con modulo di ampliamento 7KM PAC RS485",
+ "source": "Manuale del prodotto PAC4220 L1V30827278D_RS-AB_002 (04/2025, firmware 3.4.0), appendice A.1",
+ "note": "Fondamentale e armoniche dispari fino alla 31ª delle tensioni L-N (fondamentale in V, armoniche in % della fondamentale) e delle correnti (in A), capitolo A.1.12. Lo strumento arriva alla 63ª: l'offset dell'armonica n è quello della fondamentale più 3 × (n − 1); le tensioni L-L partono dall'offset 22001. Profilo opzionale: completa il profilo «Siemens SENTRON PAC4220» incorporato nell'app, che contiene valori istantanei, contatori e parametri.",
+ "serial": {
+  "baud": 19200,
+  "parity": "N",
+  "stopBits": 2,
+  "bauds": [
+   4800,
+   9600,
+   19200,
+   38400,
+   57600,
+   115200
+  ]
+ },
+ "slave": {
+  "def": 126,
+  "min": 1,
+  "max": 247
+ },
+ "timing": {
+  "timeoutMs": 500,
+  "gapMs": 5
+ },
+ "wordOrder": "MSW",
+ "maxRegs": 120,
+ "mergeGap": 0,
+ "vars": [
+  {
+   "id": "h1u1",
+   "name": "Fondamentale di tensione L1-N",
+   "unit": "V",
+   "fc": 3,
+   "addr": 9001,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   },
+   "def": true
+  },
+  {
+   "id": "h1u2",
+   "name": "Fondamentale di tensione L2-N",
+   "unit": "V",
+   "fc": 3,
+   "addr": 9003,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "h1u3",
+   "name": "Fondamentale di tensione L3-N",
+   "unit": "V",
+   "fc": 3,
+   "addr": 9005,
+   "type": "f32",
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0.4
+   }
+  },
+  {
+   "id": "h3u1",
+   "name": "3ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9007,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 1.3333333333333333,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h3u2",
+   "name": "3ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9009,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 1.3333333333333333,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h3u3",
+   "name": "3ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9011,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 1.3333333333333333,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h5u1",
+   "name": "5ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9013,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.8,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h5u2",
+   "name": "5ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9015,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.8,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h5u3",
+   "name": "5ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9017,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.8,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h7u1",
+   "name": "7ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9019,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.5714285714285714,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h7u2",
+   "name": "7ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9021,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.5714285714285714,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h7u3",
+   "name": "7ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9023,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.5714285714285714,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h9u1",
+   "name": "9ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9025,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.4444444444444444,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h9u2",
+   "name": "9ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9027,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.4444444444444444,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h9u3",
+   "name": "9ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9029,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.4444444444444444,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h11u1",
+   "name": "11ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9031,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.36363636363636365,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h11u2",
+   "name": "11ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9033,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.36363636363636365,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h11u3",
+   "name": "11ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9035,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.36363636363636365,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h13u1",
+   "name": "13ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9037,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.3076923076923077,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h13u2",
+   "name": "13ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9039,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.3076923076923077,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h13u3",
+   "name": "13ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9041,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.3076923076923077,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h15u1",
+   "name": "15ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9043,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.26666666666666666,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h15u2",
+   "name": "15ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9045,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.26666666666666666,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h15u3",
+   "name": "15ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9047,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.26666666666666666,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h17u1",
+   "name": "17ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9049,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.23529411764705882,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h17u2",
+   "name": "17ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9051,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.23529411764705882,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h17u3",
+   "name": "17ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9053,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.23529411764705882,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h19u1",
+   "name": "19ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9055,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.21052631578947367,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h19u2",
+   "name": "19ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9057,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.21052631578947367,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h19u3",
+   "name": "19ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9059,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.21052631578947367,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h21u1",
+   "name": "21ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9061,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.19047619047619047,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h21u2",
+   "name": "21ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9063,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.19047619047619047,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h21u3",
+   "name": "21ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9065,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.19047619047619047,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h23u1",
+   "name": "23ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9067,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.17391304347826086,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h23u2",
+   "name": "23ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9069,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.17391304347826086,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h23u3",
+   "name": "23ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9071,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.17391304347826086,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h25u1",
+   "name": "25ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9073,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.16,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h25u2",
+   "name": "25ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9075,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.16,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h25u3",
+   "name": "25ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9077,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.16,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h27u1",
+   "name": "27ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9079,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.14814814814814814,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h27u2",
+   "name": "27ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9081,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.14814814814814814,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h27u3",
+   "name": "27ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9083,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.14814814814814814,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h29u1",
+   "name": "29ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9085,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.13793103448275862,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h29u2",
+   "name": "29ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9087,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.13793103448275862,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h29u3",
+   "name": "29ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9089,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.13793103448275862,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h31u1",
+   "name": "31ª armonica di tensione L1-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9091,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.12903225806451613,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h31u2",
+   "name": "31ª armonica di tensione L2-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9093,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.12903225806451613,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h31u3",
+   "name": "31ª armonica di tensione L3-N",
+   "unit": "%",
+   "fc": 3,
+   "addr": 9095,
+   "type": "f32",
+   "dec": 2,
+   "sim": {
+    "base": 0.12903225806451613,
+    "noise": 0.02
+   }
+  },
+  {
+   "id": "h1i1",
+   "name": "Fondamentale di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11001,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "h1i2",
+   "name": "Fondamentale di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11003,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "h1i3",
+   "name": "Fondamentale di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11005,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0.15
+   }
+  },
+  {
+   "id": "h3i1",
+   "name": "3ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11007,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.39999999999999997,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h3i2",
+   "name": "3ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11009,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.39999999999999997,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h3i3",
+   "name": "3ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11011,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.39999999999999997,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h5i1",
+   "name": "5ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11013,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.24,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h5i2",
+   "name": "5ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11015,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.24,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h5i3",
+   "name": "5ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11017,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.24,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h7i1",
+   "name": "7ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11019,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.17142857142857143,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h7i2",
+   "name": "7ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11021,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.17142857142857143,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h7i3",
+   "name": "7ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11023,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.17142857142857143,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h9i1",
+   "name": "9ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11025,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.13333333333333333,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h9i2",
+   "name": "9ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11027,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.13333333333333333,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h9i3",
+   "name": "9ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11029,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.13333333333333333,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h11i1",
+   "name": "11ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11031,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.10909090909090909,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h11i2",
+   "name": "11ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11033,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.10909090909090909,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h11i3",
+   "name": "11ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11035,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.10909090909090909,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h13i1",
+   "name": "13ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11037,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.0923076923076923,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h13i2",
+   "name": "13ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11039,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.0923076923076923,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h13i3",
+   "name": "13ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11041,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.0923076923076923,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h15i1",
+   "name": "15ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11043,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.08,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h15i2",
+   "name": "15ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11045,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.08,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h15i3",
+   "name": "15ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11047,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.08,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h17i1",
+   "name": "17ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11049,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.07058823529411765,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h17i2",
+   "name": "17ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11051,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.07058823529411765,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h17i3",
+   "name": "17ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11053,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.07058823529411765,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h19i1",
+   "name": "19ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11055,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.06315789473684211,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h19i2",
+   "name": "19ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11057,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.06315789473684211,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h19i3",
+   "name": "19ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11059,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.06315789473684211,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h21i1",
+   "name": "21ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11061,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.05714285714285714,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h21i2",
+   "name": "21ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11063,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.05714285714285714,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h21i3",
+   "name": "21ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11065,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.05714285714285714,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h23i1",
+   "name": "23ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11067,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.05217391304347826,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h23i2",
+   "name": "23ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11069,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.05217391304347826,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h23i3",
+   "name": "23ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11071,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.05217391304347826,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h25i1",
+   "name": "25ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11073,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.048,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h25i2",
+   "name": "25ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11075,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.048,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h25i3",
+   "name": "25ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11077,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.048,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h27i1",
+   "name": "27ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11079,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.044444444444444446,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h27i2",
+   "name": "27ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11081,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.044444444444444446,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h27i3",
+   "name": "27ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11083,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.044444444444444446,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h29i1",
+   "name": "29ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11085,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.041379310344827586,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h29i2",
+   "name": "29ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11087,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.041379310344827586,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h29i3",
+   "name": "29ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11089,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.041379310344827586,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h31i1",
+   "name": "31ª armonica di corrente L1",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11091,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.03870967741935484,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h31i2",
+   "name": "31ª armonica di corrente L2",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11093,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.03870967741935484,
+    "noise": 0.01
+   }
+  },
+  {
+   "id": "h31i3",
+   "name": "31ª armonica di corrente L3",
+   "unit": "A",
+   "fc": 3,
+   "addr": 11095,
+   "type": "f32",
+   "dec": 3,
+   "sim": {
+    "base": 0.03870967741935484,
+    "noise": 0.01
+   }
+  }
+ ],
+ "config": [],
+ "commands": []
+}

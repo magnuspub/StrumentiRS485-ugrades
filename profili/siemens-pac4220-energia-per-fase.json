@@ -1,0 +1,458 @@
+{
+ "id": "siemens-pac4220-energia-per-fase",
+ "name": "Siemens PAC4220 – energia per fase",
+ "maker": "Siemens",
+ "kind": "Multimetro trifase, con modulo di ampliamento 7KM PAC RS485",
+ "source": "Manuale del prodotto PAC4220 L1V30827278D_RS-AB_002 (04/2025, firmware 3.4.0), appendice A.1",
+ "note": "Contatori di energia di ogni fase per le due tariffe, in formato double su quattro registri (offset 841–957, capitolo A.1.10). Per «Energia reattiva importata L2, tariffa 1» il manuale stampa 898: il profilo usa 897, che è il valore coerente con il resto della tabella. Profilo opzionale: completa il profilo «Siemens SENTRON PAC4220» incorporato nell'app, che contiene valori istantanei, contatori e parametri.",
+ "serial": {
+  "baud": 19200,
+  "parity": "N",
+  "stopBits": 2,
+  "bauds": [
+   4800,
+   9600,
+   19200,
+   38400,
+   57600,
+   115200
+  ]
+ },
+ "slave": {
+  "def": 126,
+  "min": 1,
+  "max": 247
+ },
+ "timing": {
+  "timeoutMs": 500,
+  "gapMs": 5
+ },
+ "wordOrder": "MSW",
+ "maxRegs": 120,
+ "mergeGap": 0,
+ "vars": [
+  {
+   "id": "ai1t1",
+   "name": "Energia attiva importata L1, tariffa 1",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 841,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 41000,
+    "noise": 0
+   },
+   "def": true
+  },
+  {
+   "id": "ai1t2",
+   "name": "Energia attiva importata L1, tariffa 2",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 845,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 20500,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ae1t1",
+   "name": "Energia attiva esportata L1, tariffa 1",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 849,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 900,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ae1t2",
+   "name": "Energia attiva esportata L1, tariffa 2",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 853,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 450,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ri1t1",
+   "name": "Energia reattiva importata L1, tariffa 1",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 857,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 900,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ri1t2",
+   "name": "Energia reattiva importata L1, tariffa 2",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 861,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 450,
+    "noise": 0
+   }
+  },
+  {
+   "id": "re1t1",
+   "name": "Energia reattiva esportata L1, tariffa 1",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 865,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 900,
+    "noise": 0
+   }
+  },
+  {
+   "id": "re1t2",
+   "name": "Energia reattiva esportata L1, tariffa 2",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 869,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 450,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s1t1",
+   "name": "Energia apparente L1, tariffa 1",
+   "unit": "kVAh",
+   "fc": 3,
+   "addr": 873,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 43000,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s1t2",
+   "name": "Energia apparente L1, tariffa 2",
+   "unit": "kVAh",
+   "fc": 3,
+   "addr": 877,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 21500,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ai2t1",
+   "name": "Energia attiva importata L2, tariffa 1",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 881,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 41820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ai2t2",
+   "name": "Energia attiva importata L2, tariffa 2",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 885,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 20910,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ae2t1",
+   "name": "Energia attiva esportata L2, tariffa 1",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 889,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 918,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ae2t2",
+   "name": "Energia attiva esportata L2, tariffa 2",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 893,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 459,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ri2t1",
+   "name": "Energia reattiva importata L2, tariffa 1",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 897,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 918,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ri2t2",
+   "name": "Energia reattiva importata L2, tariffa 2",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 901,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 459,
+    "noise": 0
+   }
+  },
+  {
+   "id": "re2t1",
+   "name": "Energia reattiva esportata L2, tariffa 1",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 905,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 918,
+    "noise": 0
+   }
+  },
+  {
+   "id": "re2t2",
+   "name": "Energia reattiva esportata L2, tariffa 2",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 909,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 459,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s2t1",
+   "name": "Energia apparente L2, tariffa 1",
+   "unit": "kVAh",
+   "fc": 3,
+   "addr": 913,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 43860,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s2t2",
+   "name": "Energia apparente L2, tariffa 2",
+   "unit": "kVAh",
+   "fc": 3,
+   "addr": 917,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 21930,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ai3t1",
+   "name": "Energia attiva importata L3, tariffa 1",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 921,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 42640,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ai3t2",
+   "name": "Energia attiva importata L3, tariffa 2",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 925,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 21320,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ae3t1",
+   "name": "Energia attiva esportata L3, tariffa 1",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 929,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 936,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ae3t2",
+   "name": "Energia attiva esportata L3, tariffa 2",
+   "unit": "kWh",
+   "fc": 3,
+   "addr": 933,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 468,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ri3t1",
+   "name": "Energia reattiva importata L3, tariffa 1",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 937,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 936,
+    "noise": 0
+   }
+  },
+  {
+   "id": "ri3t2",
+   "name": "Energia reattiva importata L3, tariffa 2",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 941,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 468,
+    "noise": 0
+   }
+  },
+  {
+   "id": "re3t1",
+   "name": "Energia reattiva esportata L3, tariffa 1",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 945,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 936,
+    "noise": 0
+   }
+  },
+  {
+   "id": "re3t2",
+   "name": "Energia reattiva esportata L3, tariffa 2",
+   "unit": "kvarh",
+   "fc": 3,
+   "addr": 949,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 468,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s3t1",
+   "name": "Energia apparente L3, tariffa 1",
+   "unit": "kVAh",
+   "fc": 3,
+   "addr": 953,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 44720,
+    "noise": 0
+   }
+  },
+  {
+   "id": "s3t2",
+   "name": "Energia apparente L3, tariffa 2",
+   "unit": "kVAh",
+   "fc": 3,
+   "addr": 957,
+   "type": "f64",
+   "scale": 0.001,
+   "dec": 3,
+   "sim": {
+    "base": 22360,
+    "noise": 0
+   }
+  }
+ ],
+ "config": [],
+ "commands": []
+}

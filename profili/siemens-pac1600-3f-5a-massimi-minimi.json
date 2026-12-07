@@ -1,0 +1,964 @@
+{
+ "id": "siemens-pac1600-3f-5a-massimi-minimi",
+ "name": "Siemens PAC1600 trifase 5 A – massimi e minimi",
+ "maker": "Siemens",
+ "kind": "Contatore di energia trifase",
+ "source": "Manuale 7KT16 energy meter (PAC1600) 2514284147-04, 09/2020, capitolo 6.4",
+ "note": "Valori massimi (HI, dall'indirizzo 0400 del manuale) e minimi (LO, da 0600): stessa struttura dei valori istantanei. Si azzerano con il comando «Azzera massimi e minimi» del profilo incorporato. Gli indirizzi del profilo sono quelli del manuale meno 1, come si usano sul bus. Profilo opzionale: completa il profilo «Siemens PAC1600 trifase 5 A (7KT1661/1662)» incorporato nell'app.",
+ "serial": {
+  "baud": 9600,
+  "parity": "N",
+  "stopBits": 1,
+  "bauds": [
+   1200,
+   2400,
+   4800,
+   9600,
+   19200,
+   38400,
+   57600,
+   115200
+  ]
+ },
+ "slave": {
+  "def": 1,
+  "min": 1,
+  "max": 255
+ },
+ "timing": {
+  "timeoutMs": 500,
+  "gapMs": 10
+ },
+ "wordOrder": "MSW",
+ "maxRegs": 32,
+ "mergeGap": 6,
+ "vars": [
+  {
+   "id": "maxu1",
+   "name": "Tensione L1-N, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x03FF",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   },
+   "def": true
+  },
+  {
+   "id": "maxu2",
+   "name": "Tensione L2-N, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0401",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxu3",
+   "name": "Tensione L3-N, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0403",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxi1",
+   "name": "Corrente L1, massimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0405",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxi2",
+   "name": "Corrente L2, massimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0407",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxi3",
+   "name": "Corrente L3, massimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0409",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxull1",
+   "name": "Tensione L1-L2, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x040B",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxull2",
+   "name": "Tensione L2-L3, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x040D",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxull3",
+   "name": "Tensione L3-L1, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x040F",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxp1",
+   "name": "Potenza attiva L1, massimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0411",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxp2",
+   "name": "Potenza attiva L2, massimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0413",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxp3",
+   "name": "Potenza attiva L3, massimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0415",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxq1",
+   "name": "Potenza reattiva L1, massimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x0417",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxq2",
+   "name": "Potenza reattiva L2, massimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x0419",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxq3",
+   "name": "Potenza reattiva L3, massimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x041B",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxs1",
+   "name": "Potenza apparente L1, massimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x041D",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxs2",
+   "name": "Potenza apparente L2, massimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x041F",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxs3",
+   "name": "Potenza apparente L3, massimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x0421",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxpf1",
+   "name": "Fattore di potenza L1, massimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x0423",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxpf2",
+   "name": "Fattore di potenza L2, massimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x0425",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxpf3",
+   "name": "Fattore di potenza L3, massimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x0427",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxf",
+   "name": "Frequenza, massimo",
+   "unit": "Hz",
+   "fc": 4,
+   "addr": "0x042F",
+   "type": "u32",
+   "scale": 0.001,
+   "dec": 2,
+   "sim": {
+    "base": 50,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxumed",
+   "name": "Tensione media L-N, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0431",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxullmed",
+   "name": "Tensione media L-L, massimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0433",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maximed",
+   "name": "Corrente media, massimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0435",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxptot",
+   "name": "Potenza attiva totale, massimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0437",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 8000,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxqtot",
+   "name": "Potenza reattiva totale, massimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x0439",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2480,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxstot",
+   "name": "Potenza apparente totale, massimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x043B",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 8380,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxpftot",
+   "name": "Fattore di potenza totale, massimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x043D",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxasimll",
+   "name": "Asimmetria delle tensioni L-L, massimo",
+   "unit": "%",
+   "fc": 4,
+   "addr": "0x043F",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 2,
+   "sim": {
+    "base": 0.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxasimln",
+   "name": "Asimmetria delle tensioni L-N, massimo",
+   "unit": "%",
+   "fc": 4,
+   "addr": "0x0441",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 2,
+   "sim": {
+    "base": 0.5,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxasimi",
+   "name": "Asimmetria delle correnti, massimo",
+   "unit": "%",
+   "fc": 4,
+   "addr": "0x0443",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 2,
+   "sim": {
+    "base": 1.8,
+    "noise": 0
+   }
+  },
+  {
+   "id": "maxin",
+   "name": "Corrente di neutro, massimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0445",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minu1",
+   "name": "Tensione L1-N, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x05FF",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minu2",
+   "name": "Tensione L2-N, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0601",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minu3",
+   "name": "Tensione L3-N, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0603",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "mini1",
+   "name": "Corrente L1, minimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0605",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "mini2",
+   "name": "Corrente L2, minimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0607",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "mini3",
+   "name": "Corrente L3, minimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0609",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minull1",
+   "name": "Tensione L1-L2, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x060B",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minull2",
+   "name": "Tensione L2-L3, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x060D",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minull3",
+   "name": "Tensione L3-L1, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x060F",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minp1",
+   "name": "Potenza attiva L1, minimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0611",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minp2",
+   "name": "Potenza attiva L2, minimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0613",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minp3",
+   "name": "Potenza attiva L3, minimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0615",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2650,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minq1",
+   "name": "Potenza reattiva L1, minimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x0617",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minq2",
+   "name": "Potenza reattiva L2, minimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x0619",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minq3",
+   "name": "Potenza reattiva L3, minimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x061B",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 820,
+    "noise": 0
+   }
+  },
+  {
+   "id": "mins1",
+   "name": "Potenza apparente L1, minimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x061D",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 0
+   }
+  },
+  {
+   "id": "mins2",
+   "name": "Potenza apparente L2, minimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x061F",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 0
+   }
+  },
+  {
+   "id": "mins3",
+   "name": "Potenza apparente L3, minimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x0621",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2780,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minpf1",
+   "name": "Fattore di potenza L1, minimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x0623",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minpf2",
+   "name": "Fattore di potenza L2, minimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x0625",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minpf3",
+   "name": "Fattore di potenza L3, minimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x0627",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minf",
+   "name": "Frequenza, minimo",
+   "unit": "Hz",
+   "fc": 4,
+   "addr": "0x062F",
+   "type": "u32",
+   "scale": 0.001,
+   "dec": 2,
+   "sim": {
+    "base": 50,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minumed",
+   "name": "Tensione media L-N, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0631",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 230,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minullmed",
+   "name": "Tensione media L-L, minimo",
+   "unit": "V",
+   "fc": 4,
+   "addr": "0x0633",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 1,
+   "sim": {
+    "base": 399,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minimed",
+   "name": "Corrente media, minimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0635",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 12.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minptot",
+   "name": "Potenza attiva totale, minimo",
+   "unit": "W",
+   "fc": 4,
+   "addr": "0x0637",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 8000,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minqtot",
+   "name": "Potenza reattiva totale, minimo",
+   "unit": "var",
+   "fc": 4,
+   "addr": "0x0639",
+   "type": "s32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 2480,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minstot",
+   "name": "Potenza apparente totale, minimo",
+   "unit": "VA",
+   "fc": 4,
+   "addr": "0x063B",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 0,
+   "sim": {
+    "base": 8380,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minpftot",
+   "name": "Fattore di potenza totale, minimo",
+   "unit": "",
+   "fc": 4,
+   "addr": "0x063D",
+   "type": "s32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.953,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minasimll",
+   "name": "Asimmetria delle tensioni L-L, minimo",
+   "unit": "%",
+   "fc": 4,
+   "addr": "0x063F",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 2,
+   "sim": {
+    "base": 0.4,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minasimln",
+   "name": "Asimmetria delle tensioni L-N, minimo",
+   "unit": "%",
+   "fc": 4,
+   "addr": "0x0641",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 2,
+   "sim": {
+    "base": 0.5,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minasimi",
+   "name": "Asimmetria delle correnti, minimo",
+   "unit": "%",
+   "fc": 4,
+   "addr": "0x0643",
+   "type": "u32",
+   "scale": 0.01,
+   "dec": 2,
+   "sim": {
+    "base": 1.8,
+    "noise": 0
+   }
+  },
+  {
+   "id": "minin",
+   "name": "Corrente di neutro, minimo",
+   "unit": "A",
+   "fc": 4,
+   "addr": "0x0645",
+   "type": "u32",
+   "scale": 0.0001,
+   "dec": 3,
+   "sim": {
+    "base": 0.4,
+    "noise": 0
+   }
+  }
+ ],
+ "config": [],
+ "commands": []
+}
